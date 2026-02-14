@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEJAM Ramais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              brand: ["Flexo", "sans-serif"], // Flexo para títulos
+              sans: ["Lato", "sans-serif"], // Definindo Lato como padrão
+            },
+            colors: {
+              cejam: {
+                blue: "#152047", // Azul Institucional (Oficial)
+                cyan: "#00ADB8", // Cyan (Oficial)
+                gray: "#384B5E", // Cinza Texto (Oficial)
+                light: "#F0F2F2", // Fundo Light (Oficial)
+
+                // NOVAS CORES DARK (Baseadas na marca)
+                darkBg: "#0b1121", // Um azul quase preto para o fundo geral
+                darkCard: "#152047", // O card será da cor do logo oficial!
+                darkInput: "#1e2952", // Cor para o campo de busca no escuro
+              },
+            },
+            keyframes: {
+              fadeUp: {
+                "0%": { opacity: "0", transform: "translateY(10px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+            animation: {
+              "fade-up": "fadeUp 0.4s ease-out forwards",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-cejam-light dark:bg-cejam-darkBg text-cejam-gray dark:text-gray-300 min-h-screen flex flex-col transition-colors duration-500 ease-in-out"
+  >
+    <header
+      class="bg-cejam-blue border-b border-white/10 shadow-sm sticky top-0 z-50 transition-colors duration-500"
+    >
+      <div
+        class="container mx-auto px-6 py-4 max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-4">
+          <div class="flex flex-row items-center gap-3">
+            <img
+              class="h-8 w-auto object-contain"
+              src="https://midias.medicsys.com.br/logoCejam.png"
+              alt="CEJAM Tecnologia logo"
+            />
+            <div class="flex flex-col leading-none select-none">
+              <span class="font-brand font-bold text-xl font-black text-white"
+                >CEJAM</span
+              >
+            </div>
+          </div>
+
+          <div class="h-8 w-px bg-gray-300 hidden md:block"></div>
+          <h2 class="text-cejam-cyan font-bold text-lg hidden md:block">
+            Ramais
+          </h2>
+        </div>
+
+        <div class="relative w-full md:w-96">
+          <input
+            type="text"
+            id="search-input"
+            class="w-full pl-4 pr-10 py-2 rounded-lg border-0 bg-white/10 text-white placeholder-blue-200/50 focus:bg-white focus:text-cejam-blue focus:ring-2 focus:ring-cejam-cyan transition-all duration-300"
+            placeholder="Pesquise por nome ou setor..."
+          />
+          <div
+            class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none"
+          >
+            <svg
+              class="h-5 w-5 text-cejam-cyan"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+          </div>
+        </div>
+        <button
+          id="theme-toggle"
+          onclick="toggleTheme()"
+          class="relative p-2 rounded-lg text-white hover:bg-white/10 transition-colors focus:outline-none ml-4 h-10 w-10 flex items-center justify-center overflow-hidden"
+          title="Alternar Tema"
+        >
+          <svg
+            class="w-6 h-6 absolute transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            ></path>
+          </svg>
+
+          <svg
+            class="w-6 h-6 absolute transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="container mx-auto max-w-7xl flex items-start gap-8 px-6 py-8">
+      <aside class="hidden lg:block w-64 sticky top-24 shrink-0">
+        <h3
+          class="text-sm font-bold text-cejam-gray dark:text-white uppercase tracking-wider mb-4 border-b border-gray-200 dark:border-white/10 pb-2 font-brand transition-colors"
+        >
+          Setores
+        </h3>
+
+        <nav
+          id="sidebar-nav"
+          class="space-y-1 max-h-[80vh] overflow-y-auto pr-2 custom-scrollbar"
+        >
+          <button
+            onclick="filtrarPorSetor('todos')"
+            class="w-full text-left px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-cejam-blue text-white shadow-sm"
+          >
+            Todos os Setores
+          </button>
+        </nav>
+      </aside>
+
+      <main class="flex-grow min-w-0">
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <h1
+              id="titulo-secao"
+              class="text-3xl font-bold text-cejam-blue dark:text-white font-brand transition-colors"
+            >
+              Todos os Ramais
+            </h1>
+            <p
+              class="text-sm text-cejam-gray dark:text-gray-300 opacity-80 transition-colors"
+            >
+              Lista atualizada em tempo real
+            </p>
+          </div>
+          <span
+            id="contador"
+            class="text-xs font-bold bg-white border border-cejam-cyan text-cejam-blue py-1 px-3 rounded-full"
+          >
+            Carregando...
+          </span>
+        </div>
+        <div class="lg:hidden mb-6">
+          <label
+            for="mobile-sector-select"
+            class="block text-sm font-bold text-cejam-gray dark:text-gray-400 mb-2"
+            >Filtrar por Setor</label
+          >
+          <div class="relative">
+            <select
+              id="mobile-sector-select"
+              onchange="filtrarPorSetor(this.value)"
+              class="block w-full pl-4 pr-10 py-3 text-base border-gray-300 dark:border-white/20 focus:outline-none focus:ring-cejam-cyan focus:border-cejam-cyan sm:text-sm rounded-lg bg-white dark:bg-cejam-darkCard text-cejam-blue dark:text-white appearance-none shadow-sm transition-colors"
+            >
+              <option value="todos">Todos os Setores</option>
+            </select>
+            <div
+              class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-cejam-cyan"
+            >
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div
+          id="lista-ramais"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 min-h-[50vh] content-start"
+        ></div>
+      </main>
+    </div>
+
+    <footer class="bg-cejam-blue text-white py-6 mt-auto text-center text-sm">
+      <p class="opacity-80">
+        &copy; 2026 CEJAM - Centro de Estudos e Pesquisas "Dr. João Amorim"
+      </p>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+    <div
+      id="toast"
+      class="fixed bottom-5 right-5 bg-cejam-cyan text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 z-50 font-bold"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 13l4 4L19 7"
+        ></path>
+      </svg>
+      <span id="toast-msg">Ramal copiado!</span>
+    </div>
+  </body>
+</html>
