@@ -1,7 +1,6 @@
 // --- 1. CONFIGURAÇÕES DA API ---
 const apiConfig = {
   // Usa o proxy local (/api/...) para contornar o bloqueio de CORS.
-  // O server.js repassa para: https://189.90.13.242/suite/api/...
   endpoint: "/api/listar_ramais",
 };
 
