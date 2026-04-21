@@ -1,7 +1,7 @@
 // --- 1. CONFIGURAÇÕES DA API ---
 const apiConfig = {
-  // Usa o proxy local (/api/...) para contornar o bloqueio de CORS.
-  endpoint: "/api/listar_ramais",
+  // Usa o local para o mock, contornando a necessidade da API
+  endpoint: "/api/exemplo",
 };
 
 // Variáveis de Estado
