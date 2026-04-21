@@ -23,8 +23,8 @@ const url = require("url");
 const PORT = process.env.PORT || 3000; // Lê do .env
 
 // --- Configuração da API de destino ---
-const API_HOST = "189.90.13.242";
-const API_BASE_PATH = "/suite/api";
+const API_HOST = process.env.API_HOST || "api.exemplo.com";
+const API_BASE_PATH = process.env.API_BASE_PATH || "/suite/api";
 
 // --- Configuração do CACHE ---
 const CACHE_DURATION = 10 * 60 * 1000; // 10 Minutos em milissegundos
@@ -63,6 +63,19 @@ const server = http.createServer((req, res) => {
     if (req.method === "OPTIONS") {
       res.writeHead(204, corsHeaders);
       res.end();
+      return;
+    }
+
+    // --- ROTA DE EXEMPLO MOCKADA ---
+    if (parsed.pathname === "/api/exemplo") {
+      const mockFilePath = path.join(__dirname, "public", "exemplo.json");
+      if (fs.existsSync(mockFilePath)) {
+        res.writeHead(200, { ...corsHeaders, "Content-Type": "application/json" });
+        res.end(fs.readFileSync(mockFilePath));
+      } else {
+        res.writeHead(404, { ...corsHeaders, "Content-Type": "application/json" });
+        res.end(JSON.stringify({ erro: "Arquivo de exemplo não encontrado." }));
+      }
       return;
     }
 

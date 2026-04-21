@@ -1,0 +1,26 @@
+{
+  "qtd_total_resultados": 3,
+  "dados": [
+    {
+      "nome": "Usuário Exemplo",
+      "grupo_ramais": "Tecnologia",
+      "numero": "1000",
+      "email": "tecnologia@exemplo.com",
+      "cargo": "Desenvolvedor"
+    },
+    {
+      "nome": "João da Silva",
+      "grupo_ramais": "Recursos Humanos",
+      "numero": "1001",
+      "email": "rh@exemplo.com",
+      "cargo": "Analista"
+    },
+    {
+      "nome": "Maria Souza",
+      "grupo_ramais": "Diretoria",
+      "numero": "1002",
+      "email": "diretoria@exemplo.com",
+      "cargo": "Diretora"
+    }
+  ]
+}
