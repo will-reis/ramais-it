@@ -1,6 +1,6 @@
 # Tela de Ramais (Extension Directory)
 
-Um sistema leve de consulta de ramais com front-end em HTML/JS e um servidor proxy em Node.js. 
+Um sistema leve de consulta de ramais com front-end em HTML/JS e um servidor proxy em Node.js.
 
 O servidor Node.js atua como um proxy reverso para contornar problemas de CORS, implementa um sistema de cache em memória para otimizar as consultas e serve os arquivos estáticos do front-end.
 
@@ -19,12 +19,14 @@ O servidor Node.js atua como um proxy reverso para contornar problemas de CORS, 
 ## 🛠️ Instalação e Execução
 
 1. Clone este repositório:
+
    ```bash
    git clone https://github.com/will-reis/ramais-it.git
    cd ramais-it
    ```
 
 2. Instale as dependências:
+
    ```bash
    npm install
    ```
@@ -33,6 +35,7 @@ O servidor Node.js atua como um proxy reverso para contornar problemas de CORS, 
    Crie um arquivo `.env` na raiz do projeto baseado nas necessidades de ambiente (veja a seção [Configurações](#⚙️-configurações-env)).
 
 4. Inicie o servidor:
+
    ```bash
    npm start
    ```
@@ -45,6 +48,7 @@ O servidor Node.js atua como um proxy reverso para contornar problemas de CORS, 
 Você pode criar um arquivo `.env` na raiz do projeto para customizar o comportamento do servidor (veja que o repositório ignora esse arquivo).
 
 Variáveis disponíveis:
+
 ```env
 PORT=3000
 API_HOST=api.exemplo.com

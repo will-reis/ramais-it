@@ -70,10 +70,16 @@ const server = http.createServer((req, res) => {
     if (parsed.pathname === "/api/exemplo") {
       const mockFilePath = path.join(__dirname, "public", "exemplo.json");
       if (fs.existsSync(mockFilePath)) {
-        res.writeHead(200, { ...corsHeaders, "Content-Type": "application/json" });
+        res.writeHead(200, {
+          ...corsHeaders,
+          "Content-Type": "application/json",
+        });
         res.end(fs.readFileSync(mockFilePath));
       } else {
-        res.writeHead(404, { ...corsHeaders, "Content-Type": "application/json" });
+        res.writeHead(404, {
+          ...corsHeaders,
+          "Content-Type": "application/json",
+        });
         res.end(JSON.stringify({ erro: "Arquivo de exemplo não encontrado." }));
       }
       return;
